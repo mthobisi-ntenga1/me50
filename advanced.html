@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Advanced Search</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: arial, sans-serif;
+            background: #fff;
+            color: #202124;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: flex-end;
+            padding: 14px 20px 0;
+            gap: 10px;
+        }
+        .top-nav a {
+            font-size: 13px;
+            color: #202124;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+        .top-nav a:hover { background: #f1f3f4; }
+
+        .main {
+            flex: 1;
+            padding: 40px 20px 40px;
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 400;
+            color: #202124;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e8eaed;
+        }
+
+        .section-label {
+            font-size: 16px;
+            font-weight: 400;
+            color: #202124;
+            margin-bottom: 16px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .field-row {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .field-row label {
+            font-size: 13px;
+            color: #70757a;
+            width: 260px;
+            flex-shrink: 0;
+            text-align: right;
+            padding-right: 16px;
+        }
+
+        .field-row input[type="text"] {
+            flex: 1;
+            border: 1px solid #dfe1e5;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 14px;
+            color: #202124;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .field-row input[type="text"]:focus {
+            border-color: #4285f4;
+            box-shadow: 0 0 0 1px #4285f4;
+        }
+
+        .submit-row {
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 8px;
+        }
+
+        .btn-advanced {
+            background: #4285f4;
+            border: 1px solid #4285f4;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 14px;
+            padding: 10px 24px;
+            cursor: pointer;
+            transition: background 0.1s, box-shadow 0.1s;
+        }
+        .btn-advanced:hover {
+            background: #3b77db;
+            box-shadow: 0 1px 3px rgba(0,0,0,.2);
+        }
+
+        footer {
+            background: #f2f2f2;
+            border-top: 1px solid #e4e4e4;
+            padding: 14px 20px;
+            font-size: 13px;
+            color: #70757a;
+            text-align: center;
+        }
+
+        @media (max-width: 560px) {
+            .field-row { flex-direction: column; align-items: flex-start; }
+            .field-row label { width: auto; text-align: left; padding-right: 0; padding-bottom: 4px; }
+            .field-row input[type="text"] { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html">Google Search</a>
+    </nav>
+
+    <main class="main">
+        <h1>Advanced Search</h1>
+
+        <form action="https://www.google.com/search" method="GET">
+            <p class="section-label">Find pages with&hellip;</p>
+
+            <div class="field-group">
+                <div class="field-row">
+                    <label for="all-words">all these words:</label>
+                    <input type="text" id="all-words" name="as_q" autocomplete="off">
+                </div>
+                <div class="field-row">
+                    <label for="exact-phrase">this exact word or phrase:</label>
+                    <input type="text" id="exact-phrase" name="as_epq" autocomplete="off">
+                </div>
+                <div class="field-row">
+                    <label for="any-words">any of these words:</label>
+                    <input type="text" id="any-words" name="as_oq" autocomplete="off">
+                </div>
+                <div class="field-row">
+                    <label for="none-words">none of these words:</label>
+                    <input type="text" id="none-words" name="as_eq" autocomplete="off">
+                </div>
+            </div>
+
+            <div class="submit-row">
+                <button class="btn-advanced" type="submit">Advanced Search</button>
+            </div>
+        </form>
+    </main>
+
+    <footer>
+        <p>CS50W Search Project &mdash; Inspired by Google</p>
+    </footer>
+</body>
+</html>

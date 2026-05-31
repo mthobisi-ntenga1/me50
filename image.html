@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Image Search</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: arial, sans-serif;
+            background: #fff;
+            color: #202124;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: flex-end;
+            padding: 14px 20px 0;
+            gap: 10px;
+        }
+        .top-nav a {
+            font-size: 13px;
+            color: #202124;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+        .top-nav a:hover { background: #f1f3f4; }
+
+        .main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            padding-top: 100px;
+        }
+
+        .logo {
+            margin-bottom: 28px;
+            text-align: center;
+        }
+        .logo span {
+            font-size: 72px;
+            font-weight: 400;
+            letter-spacing: -2px;
+        }
+        .logo .g { color: #4285f4; }
+        .logo .o1 { color: #ea4335; }
+        .logo .o2 { color: #fbbc05; }
+        .logo .g2 { color: #4285f4; }
+        .logo .l { color: #34a853; }
+        .logo .e { color: #ea4335; }
+        .logo .subtitle {
+            display: block;
+            font-size: 18px;
+            color: #70757a;
+            font-weight: 400;
+            margin-top: 4px;
+            letter-spacing: 0;
+        }
+
+        .search-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .search-bar-wrap {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            border: 1px solid #dfe1e5;
+            border-radius: 24px;
+            padding: 8px 16px;
+            gap: 8px;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+        .search-bar-wrap:hover,
+        .search-bar-wrap:focus-within {
+            box-shadow: 0 1px 6px rgba(32,33,36,.28);
+            border-color: rgba(223,225,229,0);
+        }
+
+        .search-icon { color: #9aa0a6; flex-shrink: 0; }
+
+        .search-bar-wrap input[type="text"] {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            color: #202124;
+            background: transparent;
+        }
+
+        .buttons {
+            margin-top: 24px;
+        }
+
+        .btn {
+            background: #f8f9fa;
+            border: 1px solid #f8f9fa;
+            border-radius: 4px;
+            color: #3c4043;
+            font-size: 14px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: box-shadow 0.1s, border-color 0.1s;
+        }
+        .btn:hover {
+            box-shadow: 0 1px 1px rgba(0,0,0,.1);
+            border-color: #dadce0;
+        }
+
+        footer {
+            background: #f2f2f2;
+            border-top: 1px solid #e4e4e4;
+            padding: 14px 20px;
+            font-size: 13px;
+            color: #70757a;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html">Google Search</a>
+    </nav>
+
+    <main class="main">
+        <div class="logo">
+            <span class="g">G</span><span class="o1">o</span><span class="o2">o</span><span class="g2">g</span><span class="l">l</span><span class="e">e</span>
+            <span class="subtitle">Image Search</span>
+        </div>
+
+        <form class="search-form" action="https://www.google.com/search" method="GET">
+            <input type="hidden" name="tbm" value="isch">
+            <div class="search-bar-wrap">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" name="q" autocomplete="off" autofocus aria-label="Image Search" placeholder="Search images">
+            </div>
+            <div class="buttons">
+                <button class="btn" type="submit">Search Images</button>
+            </div>
+        </form>
+    </main>
+
+    <footer>
+        <p>CS50W Search Project &mdash; Inspired by Google</p>
+    </footer>
+</body>
+</html>
